@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HP Victus Fund 🎯</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon: #00f5ff;
+    --neon2: #ff006e;
+    --neon3: #39ff14;
+    --dark: #030a12;
+    --card: rgba(0,245,255,0.04);
+    --border: rgba(0,245,255,0.15);
+    --target: 2749;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ANIMATED BACKGROUND */
+  .bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .grid-lines {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: perspective(600px) rotateX(0deg) translateY(0); }
+    100% { transform: perspective(600px) rotateX(0deg) translateY(60px); }
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(0,245,255,0.08); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: rgba(255,0,110,0.08); bottom: -50px; right: -50px; animation-delay: -3s; }
+  .orb3 { width: 250px; height: 250px; background: rgba(57,255,20,0.05); top: 40%; left: 60%; animation-delay: -5s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+  }
+
+  .particles-container {
+    position: absolute;
+    width: 100%; height: 100%;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: particleRise linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes particleRise {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(var(--drift)); opacity: 0; }
+  }
+
+  /* SCANLINE EFFECT */
+  .scanlines {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.05) 2px,
+      rgba(0,0,0,0.05) 4px
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header .tagline {
+    font-family: 'Rajdhani', sans-serif;
+    color: rgba(0,245,255,0.6);
+    font-size: 13px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #00f5ff 0%, #ffffff 50%, #ff006e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    position: relative;
+  }
+
+  .header h1::after {
+    content: 'MISSION: VICTUS';
+    position: absolute;
+    top: 3px; left: 3px;
+    background: linear-gradient(135deg, #ff006e, transparent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    z-index: -1;
+    opacity: 0.3;
+  }
+
+  .blink-cursor {
+    display: inline-block;
+    width: 3px; height: 50px;
+    background: var(--neon);
+    margin-left: 6px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* LAPTOP SHOWCASE */
+  .laptop-showcase {
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .laptop-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .laptop-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,245,255,0.05), transparent);
+    animation: shimmer 4s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  .laptop-image-container {
+    flex-shrink: 0;
+    width: 220px;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    background: #0a1a2a;
+  }
+
+  .laptop-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .laptop-image-container:hover img {
+    transform: scale(1.05);
+  }
+
+  /* SVG laptop fallback */
+  .laptop-svg-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .laptop-specs {
+    flex: 1;
+  }
+
+  .laptop-specs .model {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: var(--neon);
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .laptop-specs .full-name {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .spec-item {
+    background: rgba(0,245,255,0.06);
+    border: 1px solid rgba(0,245,255,0.1);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .spec-item span {
+    display: block;
+    color: var(--neon);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+
+  .price-tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(135deg, var(--neon2), #ff4da6);
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,0,110,0.4);
+    animation: pulsePriceTag 2s ease-in-out infinite;
+  }
+
+  @keyframes pulsePriceTag {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,0,110,0.4); }
+    50% { box-shadow: 0 0 40px rgba(255,0,110,0.8); }
+  }
+
+  /* PROGRESS SECTION */
+  .progress-section {
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+  }
+
+  .amount-display {
+    font-family: 'Orbitron', monospace;
+  }
+
+  .amount-display .label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .amount-display .value {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    color: var(--neon3);
+    text-shadow: 0 0 30px rgba(57,255,20,0.5);
+    transition: all 0.5s ease;
+  }
+
+  .amount-display.target .value {
+    color: var(--neon2);
+    text-shadow: 0 0 30px rgba(255,0,110,0.5);
+  }
+
+  .percent-display {
+    text-align: right;
+  }
+
+  .percent-display .label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .percent-num {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--neon), #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    transition: all 0.5s ease;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    position: relative;
+    height: 28px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0,245,255,0.15);
+    margin-bottom: 12px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #0a4a4a, #00f5ff, #39ff14);
+    background-size: 200% 100%;
+    animation: barShimmer 2s linear infinite;
+    transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    min-width: 0%;
+    box-shadow: 0 0 20px rgba(0,245,255,0.5);
+  }
+
+  @keyframes barShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: white;
+    box-shadow: 0 0 10px white;
+    border-radius: 2px;
+  }
+
+  .progress-bar-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .remaining-text {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+  }
+
+  .remaining-text strong {
+    color: var(--neon2);
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+  }
+
+  /* MOTIVATIONAL MESSAGE */
+  .motivational {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--neon);
+    letter-spacing: 2px;
+    margin-top: 16px;
+    text-transform: uppercase;
+    animation: glow 2s ease-in-out infinite;
+    min-height: 24px;
+  }
+
+  @keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px rgba(0,245,255,0.3); }
+    50% { text-shadow: 0 0 30px rgba(0,245,255,0.8), 0 0 60px rgba(0,245,255,0.3); }
+  }
+
+  /* INPUT SECTION */
+  .input-section {
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .input-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+  }
+
+  .input-card h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: var(--neon);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .amount-input-row {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  .input-wrapper {
+    flex: 1;
+    position: relative;
+  }
+
+  .input-wrapper .currency {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: var(--neon);
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .amount-field {
+    width: 100%;
+    background: rgba(0,245,255,0.05);
+    border: 1px solid rgba(0,245,255,0.2);
+    border-radius: 10px;
+    padding: 16px 16px 16px 60px;
+    font-family: 'Orbitron', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .amount-field:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 0 3px rgba(0,245,255,0.1), 0 0 20px rgba(0,245,255,0.2);
+  }
+
+  .amount-field::placeholder {
+    color: rgba(255,255,255,0.2);
+    font-size: 16px;
+  }
+
+  .add-btn {
+    background: linear-gradient(135deg, #00f5ff, #0066aa);
+    border: none;
+    border-radius: 10px;
+    padding: 0 28px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #030a12;
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 0 20px rgba(0,245,255,0.3);
+  }
+
+  .add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(0,245,255,0.6);
+  }
+
+  .add-btn:active {
+    transform: translateY(0);
+  }
+
+  /* QUICK ADD BUTTONS */
+  .quick-add {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .quick-add-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    align-self: center;
+    margin-right: 4px;
+  }
+
+  .quick-btn {
+    background: transparent;
+    border: 1px solid rgba(0,245,255,0.2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(0,245,255,0.7);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .quick-btn:hover {
+    background: rgba(0,245,255,0.1);
+    border-color: var(--neon);
+    color: var(--neon);
+    transform: translateY(-1px);
+  }
+
+  /* RESET BUTTON */
+  .reset-btn {
+    background: transparent;
+    border: 1px solid rgba(255,0,110,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,0,110,0.6);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    margin-left: auto;
+  }
+
+  .reset-btn:hover {
+    background: rgba(255,0,110,0.1);
+    border-color: var(--neon2);
+    color: var(--neon2);
+  }
+
+  /* TRANSACTION HISTORY */
+  .history-section {
+    width: 100%;
+    max-width: 700px;
+    animation: fadeUp 0.8s 0.6s ease both;
+    margin-bottom: 40px;
+  }
+
+  .history-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .history-header h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: var(--neon);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .history-count {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+  }
+
+  .history-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .history-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .history-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 10px 14px;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .history-item .h-amount {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--neon3);
+  }
+
+  .history-item .h-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  .history-item .h-del {
+    background: transparent;
+    border: none;
+    color: rgba(255,0,110,0.4);
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+    padding: 0 4px;
+  }
+
+  .history-item .h-del:hover {
+    color: var(--neon2);
+  }
+
+  .history-empty {
+    text-align: center;
+    padding: 30px;
+    color: rgba(255,255,255,0.2);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  /* SUCCESS OVERLAY */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .success-overlay.active {
+    display: block;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translate(0, -20px) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--dx), 110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* CELEBRATION WHEN COMPLETE */
+  .complete-banner {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(57,255,20,0.1), rgba(0,245,255,0.1));
+    border: 1px solid var(--neon3);
+    border-radius: 16px;
+    padding: 30px;
+    animation: fadeUp 0.5s ease;
+  }
+
+  .complete-banner.show {
+    display: block;
+  }
+
+  .complete-banner h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    color: var(--neon3);
+    text-shadow: 0 0 40px rgba(57,255,20,0.8);
+    margin-bottom: 8px;
+    animation: celebPulse 1s ease infinite;
+  }
+
+  @keyframes celebPulse {
+    0%, 100% { text-shadow: 0 0 20px rgba(57,255,20,0.5); }
+    50% { text-shadow: 0 0 60px rgba(57,255,20,1), 0 0 120px rgba(57,255,20,0.5); }
+  }
+
+  .complete-banner p {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0,0,0,0.9);
+    border: 1px solid var(--neon);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: var(--neon);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(0,245,255,0.3);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .laptop-card { flex-direction: column; }
+    .laptop-image-container { width: 100%; height: 180px; }
+    .spec-grid { grid-template-columns: 1fr 1fr; }
+    .amount-input-row { flex-direction: column; }
+    .add-btn { padding: 16px; }
+    .progress-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="grid-lines"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="particles-container" id="particlesContainer"></div>
+</div>
+
+<div class="scanlines"></div>
+
+<div class="success-overlay" id="successOverlay"></div>
+
+<div class="content">
+
+  <div class="header">
+    <div class="tagline">⚡ Savings Tracker — Dubai Edition</div>
+    <h1>MISSION: VICTUS<span class="blink-cursor"></span></h1>
+  </div>
+
+  <!-- COMPLETE BANNER -->
+  <div class="complete-banner" id="completeBanner">
+    <h2>🏆 GOAL ACHIEVED!</h2>
+    <p>You did it! Time to grab that HP Victus! 🎮</p>
+  </div>
+
+  <!-- LAPTOP SHOWCASE -->
+  <div class="laptop-showcase">
+    <div class="laptop-card">
+      <div class="price-tag">AED 2,749</div>
+      <div class="laptop-image-container">
+        <img
+          src="https://www.notebookcheck.net/fileadmin/Notebooks/HP/Victus_15_fa1082wm/HP_Victus_15.jpg"
+          alt="HP Victus 15"
+          onerror="this.style.display='none'; document.getElementById('laptopFallback').style.display='flex';"
+        >
+        <!-- SVG Fallback -->
+        <div class="laptop-svg-fallback" id="laptopFallback" style="display:none;">
+          <svg width="200" height="140" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Screen body -->
+            <rect x="20" y="8" width="160" height="105" rx="6" fill="#0d1f2d" stroke="#00f5ff" stroke-width="1.5"/>
+            <!-- Screen inner -->
+            <rect x="28" y="15" width="144" height="90" rx="3" fill="#061218"/>
+            <!-- RTX glow on screen -->
+            <text x="55" y="50" font-family="monospace" font-size="9" fill="#39ff14" font-weight="bold">HP VICTUS 15</text>
+            <text x="62" y="65" font-family="monospace" font-size="7" fill="#00f5ff">RTX 4050 · i5-13H</text>
+            <text x="68" y="78" font-family="monospace" font-size="7" fill="#ff006e">144Hz · 16GB RAM</text>
+            <!-- HP logo -->
+            <circle cx="100" cy="95" r="5" fill="none" stroke="#00f5ff" stroke-width="1.5"/>
+            <text x="97" y="99" font-family="monospace" font-size="7" fill="#00f5ff">hp</text>
+            <!-- Keyboard base -->
+            <rect x="5" y="113" width="190" height="10" rx="3" fill="#0d1f2d" stroke="#00f5ff" stroke-width="1"/>
+            <!-- Keyboard rows -->
+            <rect x="15" y="115" width="170" height="2" rx="1" fill="#00f5ff" opacity="0.3"/>
+            <!-- Hinge glow -->
+            <line x1="5" y1="113" x2="195" y2="113" stroke="#00f5ff" stroke-width="0.5" opacity="0.5"/>
+            <!-- Neon accent lines -->
+            <line x1="20" y1="8" x2="180" y2="8" stroke="#ff006e" stroke-width="1" opacity="0.6"/>
+            <!-- Gaming RGB strip sim -->
+            <rect x="28" y="110" width="30" height="2" rx="1" fill="#ff006e" opacity="0.7"/>
+            <rect x="62" y="110" width="30" height="2" rx="1" fill="#00f5ff" opacity="0.7"/>
+            <rect x="96" y="110" width="30" height="2" rx="1" fill="#39ff14" opacity="0.7"/>
+            <rect x="130" y="110" width="30" height="2" rx="1" fill="#ff006e" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+      <div class="laptop-specs">
+        <div class="model">HP VICTUS 15-FA1082WM</div>
+        <div class="full-name">Gaming Laptop · Mica Silver · ENG KB</div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>CPU</span>Intel Core i5-13420H</div>
+          <div class="spec-item"><span>GPU</span>RTX 4050 6GB</div>
+          <div class="spec-item"><span>RAM</span>16GB</div>
+          <div class="spec-item"><span>Storage</span>512GB SSD</div>
+          <div class="spec-item"><span>Display</span>15.6" FHD 144Hz</div>
+          <div class="spec-item"><span>OS</span>Windows 11</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS SECTION -->
+  <div class="progress-section">
+    <div class="progress-card">
+      <div class="progress-header">
+        <div class="amount-display">
+          <div class="label">SAVED SO FAR</div>
+          <div class="value" id="savedDisplay">AED 0</div>
+        </div>
+        <div class="percent-display">
+          <div class="label">COMPLETE</div>
+          <div class="percent-num" id="percentDisplay">0%</div>
+        </div>
+        <div class="amount-display target">
+          <div class="label">TARGET</div>
+          <div class="value">AED 2,749</div>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+        <div class="progress-bar-label" id="progressLabel">0 / 2,749 AED</div>
+      </div>
+
+      <div class="remaining-text">
+        Still need: <strong id="remainingDisplay">AED 2,749</strong>
+      </div>
+
+      <div class="motivational" id="motivationalMsg">START SAVING · EVERY DIRHAM COUNTS ⚡</div>
+    </div>
+  </div>
+
+  <!-- INPUT SECTION -->
+  <div class="input-section">
+    <div class="input-card">
+      <h2>💰 Add Savings</h2>
+      <div class="amount-input-row">
+        <div class="input-wrapper">
+          <span class="currency">AED</span>
+          <input type="number" class="amount-field" id="amountInput" placeholder="Enter amount..." min="1" max="2749">
+        </div>
+        <button class="add-btn" onclick="addAmount()">+ ADD</button>
+      </div>
+      <div class="quick-add">
+        <span class="quick-add-label">Quick:</span>
+        <button class="quick-btn" onclick="quickAdd(50)">50</button>
+        <button class="quick-btn" onclick="quickAdd(100)">100</button>
+        <button class="quick-btn" onclick="quickAdd(200)">200</button>
+        <button class="quick-btn" onclick="quickAdd(500)">500</button>
+        <button class="quick-btn" onclick="quickAdd(1000)">1,000</button>
+        <button class="reset-btn" onclick="resetSavings()">⟳ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history-section">
+    <div class="history-card">
+      <div class="history-header">
+        <h2>📋 Transaction Log</h2>
+        <span class="history-count" id="historyCount">0 deposits</span>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No deposits yet. Start saving! 🚀</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<audio id="coinSound" preload="auto">
+  <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFhYqPhYqFhYeIi4iHiIiHiIiHhoaIiYiJioqKi4uLjIyMjY2OjY6Pj5CQkZKSk5SUlZaWl5iYmZqam5ycnZ2enp+goaGio6OkpKWlpqanp6ioqampqaqqqqqqqqmqqamqqampqKioqKinp6inqKenp6ampKSkpKKhoaCgoJ+fn56enZ2dnJycm5ubmpqam5mZmZiZl5eXl5aWlpWVlpWVlZWUlJSTk5OTkpKSkZGRkJCPj4+Pj46OjY2MjIuLi4qKiomIiIiHhoeGhoWFhIODgoKCgYGAgH9/fn5+fX19fHx8e3t7enp6eXl5eHh4d3d3dnd3d3d3d3d3d3d3eHh4eXl5enp6e3t8fHx9fX1+fn9/f4CAgYGCgoODhISFhYaHh4iIiYmKi4uMjY2Ojw==" type="audio/wav">
+</audio>
+
+<script>
+  const TARGET = 2749;
+  let saved = 0;
+  let transactions = [];
+
+  // Load from localStorage
+  function loadData() {
+    const s = localStorage.getItem('victus_saved');
+    const t = localStorage.getItem('victus_transactions');
+    if (s) saved = parseFloat(s);
+    if (t) transactions = JSON.parse(t);
+  }
+
+  function saveData() {
+    localStorage.setItem('victus_saved', saved);
+    localStorage.setItem('victus_transactions', JSON.stringify(transactions));
+  }
+
+  function updateUI() {
+    const clamped = Math.min(saved, TARGET);
+    const pct = (clamped / TARGET) * 100;
+    const remaining = Math.max(TARGET - saved, 0);
+
+    document.getElementById('savedDisplay').textContent = `AED ${saved.toLocaleString('en-AE', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+    document.getElementById('percentDisplay').textContent = `${pct.toFixed(1)}%`;
+    document.getElementById('remainingDisplay').textContent = `AED ${remaining.toLocaleString('en-AE', {minimumFractionDigits: 0, maximumFractionDigits: 2})}`;
+    document.getElementById('progressBar').style.width = `${pct}%`;
+    document.getElementById('progressLabel').textContent = `${clamped.toLocaleString()} / 2,749 AED`;
+
+    // Motivational messages
+    const msgs = [
+      ['START SAVING · EVERY DIRHAM COUNTS ⚡', 0],
+      ['GREAT START! KEEP IT UP! 💪', 1],
+      ['10% DOWN · 90% TO GO · YOU GOT THIS! 🔥', 10],
+      ['QUARTER WAY THERE! INCREDIBLE! ⭐', 25],
+      ['HALFWAY TO THE VICTUS! DO NOT STOP! 🚀', 50],
+      ['MORE THAN HALFWAY! THE FINISH LINE IS NEAR! 🎯', 55],
+      ['75% DONE! YOU ARE ALMOST THERE! ⚡', 75],
+      ['ALMOST THERE! SO CLOSE! 🏁', 90],
+      ['ONE FINAL PUSH! YOU CAN DO IT! 💥', 95],
+      ['🏆 GOAL ACHIEVED! GET THAT LAPTOP!', 100],
+    ];
+    let msg = msgs[0][0];
+    for (const [m, threshold] of msgs) {
+      if (pct >= threshold) msg = m;
+    }
+    document.getElementById('motivationalMsg').textContent = msg;
+
+    // Completion
+    if (saved >= TARGET) {
+      document.getElementById('completeBanner').classList.add('show');
+    } else {
+      document.getElementById('completeBanner').classList.remove('show');
+    }
+
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const list = document.getElementById('historyList');
+    document.getElementById('historyCount').textContent = `${transactions.length} deposit${transactions.length !== 1 ? 's' : ''}`;
+
+    if (transactions.length === 0) {
+      list.innerHTML = '<div class="history-empty">No deposits yet. Start saving! 🚀</div>';
+      return;
+    }
+
+    list.innerHTML = transactions.slice().reverse().map((t, i) => `
+      <div class="history-item">
+        <span class="h-amount">+AED ${t.amount.toLocaleString('en-AE', {minimumFractionDigits: 0, maximumFractionDigits: 2})}</span>
+        <span class="h-date">${t.date}</span>
+        <button class="h-del" onclick="deleteTransaction(${transactions.length - 1 - i})" title="Remove">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function deleteTransaction(idx) {
+    const removed = transactions[idx].amount;
+    transactions.splice(idx, 1);
+    saved = transactions.reduce((sum, t) => sum + t.amount, 0);
+    saveData();
+    updateUI();
+    showToast(`Removed AED ${removed}`);
+  }
+
+  function addAmount() {
+    const input = document.getElementById('amountInput');
+    const val = parseFloat(input.value);
+    if (!val || val <= 0) {
+      showToast('Enter a valid amount!');
+      input.focus();
+      return;
+    }
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-AE', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    transactions.push({ amount: val, date: dateStr });
+    saved += val;
+    saveData();
+    input.value = '';
+    updateUI();
+    triggerCoinEffect();
+    showToast(`+AED ${val.toLocaleString()} added! 💰`);
+    if (saved >= TARGET) triggerCelebration();
+  }
+
+  function quickAdd(amount) {
+    document.getElementById('amountInput').value = amount;
+    addAmount();
+  }
+
+  function resetSavings() {
+    if (!confirm('Reset all savings? This cannot be undone.')) return;
+    saved = 0;
+    transactions = [];
+    saveData();
+    updateUI();
+    showToast('Reset. Let\'s start fresh! 💪');
+  }
+
+  // COIN SOUND
+  function playSound() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.4);
+    } catch(e) {}
+  }
+
+  // COIN FLOAT EFFECT
+  function triggerCoinEffect() {
+    playSound();
+    const overlay = document.getElementById('successOverlay');
+    overlay.classList.add('active');
+    for (let i = 0; i < 8; i++) {
+      const coin = document.createElement('div');
+      coin.style.cssText = `
+        position: absolute;
+        left: ${20 + Math.random() * 60}%;
+        top: 60%;
+        font-size: ${20 + Math.random() * 20}px;
+        animation: coinFloat 1.5s ease forwards;
+        animation-delay: ${Math.random() * 0.3}s;
+        pointer-events: none;
+      `;
+      coin.textContent = '💰';
+      overlay.appendChild(coin);
+    }
+    const style = document.createElement('style');
+    style.textContent = `@keyframes coinFloat { 0% { transform: translateY(0) scale(0.5); opacity: 1; } 100% { transform: translateY(-200px) scale(1.3); opacity: 0; } }`;
+    document.head.appendChild(style);
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      overlay.innerHTML = '';
+    }, 2000);
+  }
+
+  // CELEBRATION
+  function triggerCelebration() {
+    const overlay = document.getElementById('successOverlay');
+    overlay.classList.add('active');
+    const colors = ['#00f5ff', '#ff006e', '#39ff14', '#ffffff', '#ffd700'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: -10px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        width: ${5 + Math.random() * 10}px;
+        height: ${5 + Math.random() * 10}px;
+        --dx: ${-100 + Math.random() * 200}px;
+        animation-duration: ${1.5 + Math.random() * 2}s;
+        animation-delay: ${Math.random() * 0.5}s;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      `;
+      overlay.appendChild(piece);
+    }
+    // Celebration sound
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523, 659, 784, 1047];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.4);
+        osc.start(ctx.currentTime + i * 0.15);
+        osc.stop(ctx.currentTime + i * 0.15 + 0.5);
+      });
+    } catch(e) {}
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      overlay.innerHTML = '';
+    }, 3500);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // PARTICLES
+  function createParticles() {
+    const container = document.getElementById('particlesContainer');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        --drift: ${-50 + Math.random() * 100}px;
+        animation-duration: ${6 + Math.random() * 10}s;
+        animation-delay: ${-Math.random() * 10}s;
+        width: ${1 + Math.random() * 3}px;
+        height: ${1 + Math.random() * 3}px;
+        background: ${Math.random() > 0.7 ? '#ff006e' : Math.random() > 0.5 ? '#39ff14' : '#00f5ff'};
+        box-shadow: 0 0 ${3 + Math.random() * 6}px currentColor;
+      `;
+      container.appendChild(p);
+    }
+  }
+
+  // KEYBOARD ENTER
+  document.getElementById('amountInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addAmount();
+  });
+
+  // INIT
+  loadData();
+  updateUI();
+  createParticles();
+</script>
+
+</body>
+</html>
